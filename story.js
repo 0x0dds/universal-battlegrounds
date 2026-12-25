@@ -10,7 +10,9 @@ const R=Math.random,pick=a=>a[R()*a.length|0];
 const SPARKS=[[-7,27],[-1.5,22],[1.6,15],[0,8],[-1.8,1],[1,-6],[2,-13],[-.6,-20],[-2,-27],[.6,-33],[0,-39],[0,-44]];
 const CHECK=[[0,3],[0,-31],[0,-61],[0,-66],[0,-91],[0,-93],[0,-121],[0,-140]];      // where each lesson starts
 export class Story{
-  constructor(x){Object.assign(this,x);this.q=[];this.still=false;this.moteN=SPARKS.length;this.seen=new Set();this.burst=false;this.wt=0}
+  constructor(x){Object.assign(this,x);this.base=x;this.reset()}
+  // another save: forget everything about the last one
+  reset(){const keep={...this.base,base:this.base,cine:this.cine};for(const k of Object.keys(this))delete this[k];Object.assign(this,keep);this.q=[];this.still=false;this.moteN=SPARKS.length;this.seen=new Set();this.burst=false;this.wt=0}
   // ---- talking
   say(lines,now){if(now&&this.line&&!this.gm(this.line[0])||now&&!this.line)this.hush();this.q.push(...lines);if(!this.line)this.nextLine()}
   cue(lines){this.hush();this.say(lines)}   // a new lesson talks over the old one

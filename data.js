@@ -139,6 +139,9 @@ export const TASKS=[
   {id:'orchard',place:'orchard',part:'Ligaria',extra:true,name:'Cross the Glass Orchard',text:'Something with shears is keeping it tidy. Gate in the east.',done:s=>s.flags.includes('orchard')},
   {id:'pit',place:'pit',part:'Ligaria',extra:true,name:'Last ten waves in the Pit',text:'Good for levelling a weapon. Bad for everything else.',done:s=>s.wave>=10}];
 
+export const CHAPTERS=[{name:'Number one hundred and thirteen',tasks:['weapon','pack','nav','leave','yard','gate','usher']},{name:'Everything that fell',tasks:['quill','market','orla','hollow','fit','pell']},{name:'The quiet town',tasks:['lull','wick','pym']},{name:'Class dismissed',tasks:['home','back']}];
+export const PLACES={wake:'The stone room',house:'Axel’s house',yard:'The backyard',street:'Sweet Fern Circle',usher:'The Battleground',covey:'Covey',market:'Ninefold Market',orchard:'The Glass Orchard',wilds:'The Shatterlands',lull:'Lullwater',home:'The Good Hands Home'};
+
 // ---- the script. Each entry is [who, line]
 export const SAY={
   wake:[['Axel','…Ow.'],['Axel','Stone floor. Candles. This isn’t my room.'],['Axel','There’s a briefcase. Why is there a briefcase?']],
