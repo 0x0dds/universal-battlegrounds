@@ -3,7 +3,7 @@ const PI=Math.PI,Q=PI/2,R=Math.random,H=Math.hypot;
 let flame,mower,hands,swing,turbine,ring; // the pieces that move
 const LAWN={x:15,z:-8.5,r:2.75},LAMPS=[[-9.2,9.2],[9.2,9.2],[-9.2,-9.2],[9.2,-9.2],[-6.1,24.4],[6.1,24.4],[-4.4,-19],[13.6,-23]];
 export default {
-  id:'covey',name:'Covey Commons',world:'Covey',files:['covey','covey_nettie','covey_walter','covey_tansy'],
+  id:'covey',name:'Covey Commons',world:'Covey',files:['covey','covey_nettie','covey_walter'],
   quest:'Talk to the locals. The ring at the north end goes to Ligaria.',
   intro:[['Axel','End of the road, and there’s a whole town square in it.'],['Axel','Somebody lives here. Somebody’s making tea.']],
   stage:{rects:[{cx:0,hx:22,z0:-30,z1:31}],plats:[],props:[],bound:200,cz:0,top:40,sea:-16,start:{x:0,z:24.6,yaw:PI},rad:.6,slow:.8,boxes:[
@@ -21,7 +21,7 @@ export default {
     {x:-9.6,z:-16.4,hx:.9,hz:.9,h:1.2},{x:5.4,z:-19,hx:.5,hz:1.3,h:1},{x:11.7,z:12.2,hx:.45,hz:.45,h:2},{x:-6.7,z:14.8,hx:1.7,hz:.4,h:3},{x:6.7,z:13.2,hx:.3,hz:.3,h:6},
     {x:-5.6,z:19.6,hx:.35,hz:.35,h:1.4},{x:5.5,z:20.8,hx:.25,hz:.25,h:2.3},{x:-11.3,z:-.6,hx:.4,hz:.7,h:2},{x:-8.7,z:21.4,hx:1.1,hz:.7,h:1.2},
     {x:-17.7,z:14.2,hx:.3,hz:1.2,h:3.9},{x:-13,z:13,hx:.3,hz:1.2,h:3.9},{x:-15.6,z:26.2,hx:.2,hz:.4,h:3},{x:-9.6,z:25.8,hx:.2,hz:.4,h:3},
-    ...LAMPS.map(([x,z])=>({x,z,hx:.25,hz:.25,h:5.4})),{x:-12.1,z:7.3,hx:.4,hz:.4,h:2.6},{x:3.4,z:15.6,hx:.45,hz:.45,h:3.2},{x:13.8,z:-16.2,hx:.4,hz:.4,h:2.8}]},
+    ...LAMPS.map(([x,z])=>({x,z,hx:.25,hz:.25,h:5.4})),{x:-12.1,z:7.3,hx:.4,hz:.4,h:2.6},{x:3.4,z:15.6,hx:.45,hz:.45,h:3.2},{x:60,z:60,hx:.1,hz:.1,h:1}]},
   lights:[[0,4.2,0,0x6dffc4,46],[-9.8,3,3.4,0xffb45a,13],[-14.6,2.2,-8.6,0xffa050,16],[0,5,-22.6,0x9a86ff,64],[-17,2.6,20,0xff8a3c,30],[15.8,2.9,17.6,0xffd8a0,22],[13,3.4,7.6,0xff9a78,18],[16,3.4,-16.4,0x9fe0a0,24],...LAMPS.map(([x,z])=>[x*.93,4.2,z*.96,0xffc070,34])],
   mood:{a:[.5,.24,.3],b:[.13,.13,.34],c:[.02,.03,.12],sc:[.85,.95,1],sd:[-.62,.42,-.8],h:[0x7c90d0,0x3a2a48,.82],s:[0xb9c6ff,1.7],p:[-26,46,34],f:0x35275a,fr:[60,320],cl:0,fl:0,st:1},
   build({put,G,THREE,scene}){
@@ -119,23 +119,7 @@ export default {
     house4:{name:'House with a new door',text:'Fourth door this century. The satellite was only the third thing to land here.'},
     mast:{name:'Roof mast',text:'It catches wind, sunlight and gossip. Mostly gossip.'}},
   people:[
-    {id:'covey_nettie',name:'Nettie Crumb',about:'Human. Runs the tea bus. Has never once asked how you take it.',x:-12.1,z:7.3,yaw:1.75,height:2.6,scale:.98,lines:[
-      'You’ll be Axel, from the house with the stone room. Sit down. Tea first, panic after.',
-      ['This is Covey. One street, one square, one dome.','The dome kept the end of the world out. Mostly.'],
-      ['It’s about 4080. Two thousand years past doomsday.','We say “about” because the calendar shop was the first thing to go.'],
-      ['Every so often somebody wakes up here with no memory.','We used to ask questions. Now we just put out another cup.'],
-      ['Humans, cyborgs, witches. All in one queue.','The queue is the only law that made it through.']]},
-    {id:'covey_walter',name:'Walter Eleven',about:'Cyborg. Crossing guard. Four hundred years without an accident, or a car.',x:3.4,z:15.6,yaw:-.45,height:3.2,scale:1,big:false,glow:0xffb23c,lines:[
-      'Look left. Look right. Look up. That last one’s new since the sky cracked.',
-      ['I’m Walter. Eleven percent original.','The knees came out of a lift.'],
-      ['The machines got clever, then they got everything. That was the singularity.','It folded all the worlds into this one. Magic came in with the draught.'],
-      ['The number over a person’s head is their Mojo. The universal strength gauge.','Big number, big hit. Mine’s nine. I’m retired.'],
-      ['See that ring up north? That goes to Ligaria, the main world.','Bigger than Covey, louder, and nobody there uses the crossing.']]},
-    {id:'covey_tansy',name:'Tansy Greenhand',about:'Hedge-witch. The hat is alive. So is the bird, technically.',x:13.8,z:-16.2,yaw:-.75,height:2.9,scale:1,glow:0x6dffc4,lines:[
-      'Don’t lean on the hedge, love. It leans back.',
-      ['Weapons sleep, same as seeds. Yours will wake up.','When it does, it comes up Ember, Frost or Storm.'],
-      ['Ember beats Frost. Frost beats Storm. Storm beats Ember.','I have it on a tea towel, if you’re the forgetting sort.'],
-      ['Win a fight and the loser’s Mojo comes to you.','You can also get it from greens. Nobody ever picks greens.'],
-      ['Ligaria is where it all grows wild. Knights, engines, forests with grudges.','Go through the ring when you’re ready. It won’t mind if you’re not.']]}],
+    {id:'covey_nettie',name:'Nettie Crumb',role:'Refills your tea',x:-12.1,z:7.3,yaw:1.75,height:2.6,scale:.98,learn:{0:'covey'},gift:{item:'tea',max:3,say:['Sit down. Tea first, panic after. Take a flask for the road.']},lines:[['This is Covey. One street, one square, one dome.','Every so often somebody wakes up here with no memory. We used to ask questions. Now we put out another cup.'],'Come back when you’re out of tea. That’s the only rule.']},
+    {id:'covey_walter',name:'Walter Eleven',role:'Explains Mojo and elements',x:3.4,z:15.6,yaw:-.45,height:3.2,scale:1,big:false,glow:0xffb23c,learn:{0:'mojo',1:'ring'},lines:[['The number over a person’s head is their Mojo. Big number, big hit.','Beat them and some of it’s yours. Red number means they’re stronger than you.'],['Ember beats frost. Frost beats storm. Storm beats ember.','We teach it to the children. There are hand movements. I’ll spare you.'],'The ring up north goes to Ligaria. Look left, look right, look up.']}],
   exits:[{x:0,z:-23.2,r:4,label:'Step into Ligaria',to:'wilds'},{x:0,z:29,r:3.2,label:'Home, on Sweet Fern Circle',to:'house'}]
 };

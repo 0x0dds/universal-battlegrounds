@@ -90,7 +90,7 @@ const S={
     bench:{name:'Potting bench',text:'Two candles, one open book. It’s a planting calendar. Every day says “soon”.',use:['Turn the page','“Soon.” Yep.']},
     rack:{name:'Seed packets',text:'Rose, amber, teal, regret. The last pocket is empty.'},
     rose:{name:'The rose window',text:'Twelve petals, one for each month. The Keeper cleans it with his human hand.'}},
-  people:[{id:'orchard_comfrey',name:'Nan Comfrey',about:'Beekeeper. About two thirds of her is hive, and it shows when she laughs.',x:-3.9,z:-3.4,yaw:.5,height:2.45,scale:1.08,glow:0xffb23c,lines:[
+  people:[{id:'orchard_comfrey',name:'Nan Comfrey',role:'Beekeeper. Knows how the Keeper fights',gift:{item:'spark',max:2,say:['Honey, with a bit of storm in it. Fills you right up. Mind your fillings.']},x:-3.9,z:-3.4,yaw:.5,height:2.45,scale:1.08,glow:0xffb23c,lines:[
     ['You’re the one with the sparks on him.','Stand still. The bees like to read people.'],
     ['Colours matter out here.','Ember beats frost. Frost beats storm. Storm beats ember.'],
     ['A foe glows with its element. Look at the eyes before you swing.','If it glows like you do, just hit harder.'],

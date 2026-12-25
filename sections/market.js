@@ -15,13 +15,13 @@ const boxes=[...HOUSES.map(([,x,z,r,k])=>r?box(x+(x<0?-4.5:4.5)*k,z,4.5*k,4.55*k
   box(0,8.2,4.4,.7,9),box(-11.4,-30.6,2.2,2.7,9),box(12.2,-31.4,2.3,2.3,9),box(-30.5,-52,4.6,7.1),box(31,-52,5,10.2),box(24.9,-52,1,6.6,1.2),
   box(-9.1,-85,4.4,2.8),box(9.1,-85,4.4,2.8),box(0,-84.4,5,.8),box(-4.2,-82.6,1.1,.9,9),box(4.2,-82.6,1.1,.9,9),
   box(-6.5,-50.2,2.5,1.5,9),box(9,-55,2.5,2.5,2),box(19,-41.8,3.6,2.7,8),box(-21.2,-13.4,1.6,2.6,9),box(-17.8,-15.4,.7,.6,1.5),box(20.6,-23.3,.9,1.9,4),box(17.6,-27.2,1.9,.6,3),box(14.3,-26.9,.6,.6,2.6),
-  box(7.3,-77.2,.9,.9,4),box(20.4,-63.9,1.6,1.2,5),box(-14.6,-42.6,1.4,.9,4),box(-14.4,-17.7,.8,.8,1),
+  box(7.3,-77.2,.9,.9,4),box(20.4,-63.9,1.6,1.2,5),box(-14.6,-42.6,1.4,.9,4),box(-9.4,-62.4,1.8,1.1,5),box(-14.4,-17.7,.8,.8,1),
   box(-11.4,-16.9,.75,.75,1.4),box(14.8,-19.6,1.2,.7,1.4),box(3.4,-45.7,1.2,.7,1.2),box(9,-50.2,1.5,.6,1.6),box(-23.4,-46.6,.7,.7,1.5),box(-23.3,-57.3,1.1,1.1,1.5),box(-10.8,-76.6,.9,1.6,1.8),box(10.8,-24.9,1.0,1.2,1.4)];
 let glow,needle,floats=[],timers={};
 const every=(k,dt,s)=>{timers[k]=(timers[k]??Math.random()*s)-dt;if(timers[k]>0)return false;timers[k]=s;return true};
 const STEAM=[0x6d6894,0x847eab],VENTS=[[0,-10],[-2.4,-36.4],[3.4,-70]];
 export default {
-  id:'market',name:'Ninefold Market',world:'Ligaria',files:['market','market_smith','market_courier','market_seller','market_guard'],
+  id:'market',name:'Ninefold Market',world:'Ligaria',files:['market','market_smith','market_courier','market_seller'],
   quest:'Look around, talk to people, and find the north gate.',
   intro:[['Axel','Same street. Nine times. And there’s still nowhere to sit.'],['Axel','Right. Find someone who’ll tell me where I am.']],
   stage:{rects:[{cx:0,hx:13,z0:-83.4,z1:12},{cx:0,hx:26,z0:-66,z1:-38},{cx:-17.8,hx:5.2,z0:-19,z1:-8},{cx:17.8,hx:5.2,z0:-28.4,z1:-18.2}],plats:[],props:[],boxes,bound:120,cz:-38,top:30,sea:-16,start:{x:0,z:1.4,yaw:PI},rad:.55,slow:.78},
@@ -49,10 +49,10 @@ export default {
     put('LanternLine',0,-8.6,0,1,11.2,{shadow:false});put('LanternLine',0,-18.6,0,1,10.6,{shadow:false});put('LanternLine',0,-72,0,1,10.4,{shadow:false});put('LanternLine',-13,-60,.35,1,10,{shadow:false});put('Washing',0,-13.6,0,1,13.6,{thing:'washing'});
     put('Barrel',-11.4,-16.9,.4,1,0,{thing:'barrel'});put('Barrel',-23.4,-46.6,2,1,0,{thing:'barrel'});put('Barrel',-24.2,-58,1,1,0,{thing:'barrel'});put('Barrel',-22.7,-57,3,.9,0,{thing:'barrel'});
     put('Crates',14.4,-19.5,PI-.1,1,0,{thing:'crates'});put('Crates',10.8,-24.4,E,1,0,{thing:'crates'});put('WireCat',10.75,-24.6,E+.3,1,2.1,{thing:'cat'});put('Parcels',3.4,-45.7,.2,1,0,{thing:'parcels'});put('Bench',9,-50.2,0,1,0,{thing:'bench'});
-    put('Notice',-14.6,-42.6,.45,1,0,{thing:'notice'});put('Shrine',20.4,-64.2,0,1,0,{thing:'shrine'});put('Cart',-10.8,-77,W,.95,0,{thing:'cart'});put('Sentry',7.3,-77.6,-.25,1,0,{thing:'sentry'});put('TinyDoor',12.95,-74.4,E,1,0,{thing:'tinydoor'});
+    put('Notice',-14.6,-42.6,.45,1,0,{thing:'notice'});put('Notice',-9.4,-62.4,.2,1.35,0,{thing:'ten'});put('Shrine',20.4,-64.2,0,1,0,{thing:'shrine'});put('Cart',-10.8,-77,W,.95,0,{thing:'cart'});put('Sentry',7.3,-77.6,-.25,1,0,{thing:'sentry'});put('TinyDoor',12.95,-74.4,E,1,0,{thing:'tinydoor'});
     for(const[x,z]of VENTS)put('Grate',x,z,x,1,0,{thing:'grate',shadow:false});
     put('Sign1',-11.7,-7.4,W,1,5.4,{thing:'sign1'});put('Sign2',11.7,-10.6,E,1,5.4,{thing:'sign2'});put('Sign3',11.7,-18,E,1,5.2,{thing:'sign3'});put('Sign2',-11.7,-26.9,W,1,5.4,{thing:'sign2'});put('Sign1',11.7,-68.6,E,1,5.4,{thing:'sign1'});
-    for(const[n,x,z,r]of[['Minder1',-11.2,-1.4,W],['Minder2',11.3,-6.4,E],['Minder1',11.2,2.6,E],['Minder2',-11.2,-20.4,W],['Minder1',-13.8,-63.7,0],['Minder2',13,-63.7,0],['Minder2',-11.2,-71,W],['Minder1',11.3,-71.6,E]])floats.push(put(n,x,z,r,1,0,{thing:n==='Minder1'?'minder1':'minder2'}));
+    for(const[n,x,z,r]of[['Minder1',-11.2,-1.4,W],['Minder2',11.3,-6.4,E],['Minder1',11.2,2.6,E],['Minder2',-11.2,-20.4,W],['Minder1',-13.8,-63.7,0],['Minder2',13,-63.7,0],['Minder2',-11.2,-71,W],['Minder1',11.3,-71.6,E]])floats.push(put(n,x,z,r,1,0,{}));
     // far off: dead machine-cities, and one more copy of the street that never finished falling
     for(const[x,z,r,k]of[[-40,-210,.1,2.1],[70,-190,-.3,1.8],[-150,-80,1.2,2],[150,-60,-1.2,2.1],[-20,150,PI,2]])put('Skyline',x,z,r,k,-8,{shadow:false,ink:false});
     const up=(n,x,z,r,k,y)=>{put(n,x,z,r,k,y,{shadow:false}).rotation.z=PI};for(const x of[-6,24,54])up('Pave',x,-140,0,2,74);[['HouseA',46],['HouseB',30],['HouseD',14],['HouseC',-2]].forEach(([n,x])=>up(n,x,-146,0,1.5,72));
@@ -87,7 +87,7 @@ export default {
     bannerv:{name:'Vanguard Banner',text:'A blade, point up, for Ember. Vanguards do a bit of everything and apologise for the door later.'},
     bannerw:{name:'Warlock Banner',text:'A staff with a sword at the wrong end, under a frost star. Which end is the wrong one depends on the Warlock.'},
     bannern:{name:'Necromancer Banner',text:'A hand coming up through a ring, for Storm. Below it, a gun. Nobody will explain the gun.',use:['Look again','No, it’s definitely a gun. They can raise the dead and they brought a gun.']},
-    gauge:{name:'Public Mojo Gauge',text:'Stand on the brass plate and it tells the whole square how much Mojo you have. Privacy costs extra.',use:['Read the dial','It wobbled, thought about it, and pointed at “developing”. Rude, but fair.']},
+    gauge:{learn:'mojo',name:'Public Mojo Gauge',text:'Stand on the brass plate and it tells the whole square how much Mojo you have. Privacy costs extra.',use:['Read the dial','It wobbled, thought about it, and pointed at “developing”. Rude, but fair.']},
     pitstairs:{name:'Stairs to the Pit',text:'The Game Master’s back entrance. The steps get darker as they go, and someone down there is already laughing.'},
     fountain:{name:'Coolant Fountain',text:'It kept a very large computer from overheating. It now does the same for pigeons.',use:['Make a wish','I wished for a sandwich. Aim low, that’s the trick.']},
     gate:{name:'North Gate',text:'Past here is the Glass Orchard. The scratches are all on the outside, and they start well above head height.'},
@@ -114,6 +114,7 @@ export default {
     cat:{name:'Wire Cat',text:'Fully mechanical, fully uninterested. It has worked out how to be asleep and disappointed at once.',use:['Stroke it','It purred, then sent me a bill.']},
     parcels:{name:'Pell’s Parcels',text:'One is addressed to “Axel, probably”. The rest are ticking, but politely.',use:['Take yours','A pair of dry socks. No note. Best thing that’s happened all day.']},
     bench:{name:'Bench',text:'Carved with names from nine realities. “P + M” is on there four times.',use:['Sit down','If I sit, I’ll sleep. If I sleep, I’ll wake up somewhere worse.']},
+    ten:{name:'Board of the Ten',text:'THE TEN STRONGEST PEOPLE ALIVE. Most of the names are painted over. Under “8” someone has drawn a top hat, and it’s been scribbled out from the inside.',learn:'ten',use:['Look at number one','There’s no name. There’s just a dent where the board tried to get away.']},
     notice:{name:'Notice Board',text:'Lost: one Tuesday. Found: one Tuesday, slightly used. Wanted: anyone back from the Orchard with both eyebrows.',use:['Read the small one','“Room to let. Must not mind gravity.”']},
     shrine:{name:'Shrine of the Last Machine',text:'It gave out drinks for coins. People leave candles, and now and then it still drops a can.',use:['Press for a drink','Clunk. “Lemon flavour”. Best before two thousand years ago.']},
     cart:{name:'Fruit Cart',text:'The red ones are apples. The yellow ones only think so.'},
@@ -122,31 +123,16 @@ export default {
     grate:{name:'Steam Grate',text:'The dead city breathes out every few seconds. Nobody has told it the news.'},
     sign1:{name:'Shop Sign',text:'Three letters from an alphabet with one surviving reader. She says it means “shop”.'},
     sign2:{name:'Shop Sign',text:'It says “repairs” in the third layer and “bakery” in the sixth. They do a good loaf.'},
-    sign3:{name:'Maud’s Sign',text:'Spells, cut and finished. The last letter is a threat.'},
-    minder1:{name:'Stall Minder',text:'Rented by the hour, asleep by the minute. One eye is on you. The other is off.',use:['Ask the price','“Yes,” he said. Then he went back to sleep.']},
-    minder2:{name:'Stall Minder',text:'She will haggle in any currency, including buttons, favours and gossip.',use:['Haggle','I started at five. She started at my boots. I’m leaving.']}
+    sign3:{name:'Maud’s Sign',text:'Spells, cut and finished. The last letter is a threat.'}
   },
   people:[
-    {id:'market_smith',name:'Orla Grist',about:'Smith. Her right arm is a forge. Her left arm is for tea.',x:-15.8,z:-12,yaw:1.35,height:2.75,scale:1.06,big:true,lines:['Mind the arm. It’s eleven hundred degrees and it’s had a long day.',
-      ['This is Ligaria. The whole world, not just the street.','Two thousand years ago the machines got clever, the sky folded up, and everything that ever might have been fell in here.'],
-      ['You like the arm? That’s a graft. I do steel ones.','Bring me enough Mojo and I’ll fit you something. You’ll barely miss the old bit.'],
-      ['You walked out of the Battleground? With that weapon?','Then it isn’t a weapon yet. Keep hitting things. It’ll wake up.'],
-      'Humans, cyborgs, wizards. All of them bring me bent swords, and all of them say they were just sitting there.']},
-    {id:'market_courier',name:'Pell Harrow',about:'Courier. Entirely human, and tired of proving it.',x:5.6,z:-46.4,yaw:-.35,height:2.55,lines:['Axel? Sign here. And here. And here, but in the other reality.',
-      ['Nine layers, see. Nine worlds had this same street, and when it all folded, they landed in a pile.','I deliver to the green door nine times a day. Only one of them tips.'],
-      ['The Game Master’s been running that hallway for years. He showed one hundred and twelve people out before you.','I know because I carried the bags.'],
-      'So you’re a hundred and thirteen, and you’re still here. People are going to stare. I’d charge them.',
-      'North gate goes to the Glass Orchard. I don’t deliver there. I had a colleague who did.']},
-    {id:'market_seller',name:'Maud the Measure',about:'Sells spells by the metre. People ask what is in the hood once.',x:16.6,z:-22.4,yaw:-1.35,height:2.55,lines:['Hush, Haste or Mend? Two metres is plenty. Three and your furniture joins in.',
-      ['Magic was always here, dear. In one of the nine, anyway.','The others had wires. Now everybody has a bit of both, and nothing works the first time.'],
-      ['Orla will offer you a steel graft. Lovely work, if you don’t mind the rust.','Mine are sewn. A little magic under the skin, small stitches, and it only sings when it’s cold.'],
-      'Covey is where the fold came down softest. You can still get a decent night’s sleep there. Ligaria is what it landed on.',
-      ['Going to the Orchard? Then buy the Hush.','The trees are glass, and they ring. You want to worry about what the ringing wakes up.']]},
-    {id:'market_guard',name:'Sergeant Thimble',about:'Guard of the North Gate. Waist high, and very much by the book.',x:3.7,z:-74.4,yaw:-.2,height:2,scale:1.02,lines:['HALT. Thank you. That was very good halting.',
-      ['State your business. Louder. I’m down here.','Leaving by the north gate? Then I must read you the warning. The warning is: don’t.'],
-      ['The Glass Orchard is dangerous, citizen. Sharp fruit. Worse gardeners.','Keep to the path, and if you hear a tree ring, be somewhere else.'],
-      ['Nobody has passed this gate without my permission in forty years.','They step over me. It’s not the same thing.'],
-      'You beat the doorman at the Battleground? One hundred and twelve didn’t. I have saluted you. It was quick. You missed it.']}
-  ],
+    {id:'market_smith',name:'Orla Grist',role:'Smith. Reads weapons, fits grafts',x:-15.8,z:-12,yaw:1.35,height:2.75,scale:1.06,big:true,learn:{0:'fold',1:'grafts'},tasks:{
+      orla:{learn:['ligaria'],say:[['Orla Grist','Mind the arm. It’s eleven hundred degrees and it’s had a long day. Show me that.'],['Orla Grist','Hm. It’s asleep. Somebody beat you while you were holding it, and it sulked.'],['Axel','The Usher. In the Battleground.'],['Orla Grist','Then that’s who wakes it. Go back into the Hollow and beat what beat you. West side of the Shatterlands, purple light.'],['Orla Grist','Come and see me after. I’ll fit you something to match.']]},
+      fit:{graft:1,say:[['Orla Grist','Listen to it. It’s humming. You actually did it.'],['Orla Grist','Hold still. This is a graft. Steel or magic, your pick. You’ll barely miss the old bit.']]}},
+      lines:[['Two thousand years ago every world folded up and landed here in a heap.','That’s Ligaria. Humans, cyborgs, wizards. All of them bring me bent swords.'],['Beat somebody big and your body’s ready for another graft. I do steel. Maud does the glowing sort.','Same shelf, different smell.']]},
+    {id:'market_courier',name:'Pell Harrow',role:'Courier. Knows what goes on everywhere',x:5.6,z:-46.4,yaw:-.35,height:2.55,learn:{0:'gm',1:'downstairs'},tasks:{
+      pell:{key:'letter',learn:['gm'],say:[['Pell Harrow','You’re the one who beat the Usher. I carried bags for the hundred and twelve before you. None of them came out the front.'],['Pell Harrow','Listen. Lullwater used to send me forty letters a week. Children write to everybody. Then it was ten. Then nothing.'],['Pell Harrow','I wrote one myself. Take it, will you? Boat goes from the drowned church, north-east. Give it to the first person who looks worried.']]}},
+      lines:[['The Game Master runs that hallway. Everyone he shows out, he keeps a share of their Mojo.','That’s a lot of shares.'],['He’s got more than the hallway. Everything under Ligaria’s his. People call it Downstairs.','I don’t deliver there. I had a colleague who did.']]},
+    {id:'market_seller',name:'Maud the Measure',role:'Gives you temporary boosts',x:16.6,z:-22.4,yaw:-1.35,height:2.55,gift:{item:'thunder',max:2,say:['You look like somebody who’s about to be hit. Here, have some thunder. It’s the end of the roll.']},lines:[['It’s only good for forty-five seconds, dear, so don’t open it to show people.','Come back when you run out. It’ll go off if I keep it.']]}],
   exits:[{x:0,z:6,r:3.4,label:'Out to the Shatterlands',to:'wilds'},{x:0,z:-80,r:3.6,label:'Leave for the Glass Orchard',to:'orchard'},{x:13,z:-41.8,r:3.2,label:'Down to the Pit',to:'pit'}]
 }

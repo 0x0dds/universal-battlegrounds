@@ -111,8 +111,11 @@ export const OUTFITS=[
 export const TOUCH={toilet:['Flush','flush','It sounds deeper than it should.'],duck:['Squeeze','quack','He outranks you.'],guitar:['Strum','strum','The sad part. Of course.'],records:['Play it','hum','Four notes. You hum the fifth before it comes.'],gclock:['Listen','bong','Thirteen.'],ball:['Dribble','thud','You’ve still got it.'],tv:['Turn it off','static','It was already off.'],grimoire:['Read','page','“They always pick the weapon first. They never look in the lid.”'],bed:['Lie down','page','No. You just woke up. You think.'],computer:['Search','ui','One result: your own name.']};
 
 // ---- what fits in the backpack
-export const ITEMS={granola:{name:'Granola bar',text:'Heals a third of your health. Best before 2031.',heal:.34,icon:'#d9a872'},tea:{name:'Flask of bus tea',text:'Heals most of your health. Tastes of bus.',heal:.75,icon:'#8fd6c0'},spark:{name:'Jar of sparks',text:'Fills your energy, and warms up your legendary move.',energy:1,icon:'#6dffc4'}};
-export const KEYITEMS={pack:{name:'Your backpack',text:'Teal, scuffed, already packed. You don’t remember doing it.'},nav:{name:'The Wayfinder',text:'A brass navigation device with opinions. The compass at the top of your screen is him.'}};
+// what the colours mean, everywhere: on the ground, over things, and in the backpack
+export const KINDS={key:{name:'Key item',css:'#f0bf4c',col:0xf0bf4c,text:'Yours for good. Opens a door or moves the story on.'},used:{name:'Used up',css:'#6dff9a',col:0x6dff9a,text:'Works at once, one time each.',key:'Press H to eat in a fight.',tap:'Tap Eat in a fight.'},boost:{name:'Temporary boost',css:'#6fb8ff',col:0x5aa8ff,text:'Makes you better for under a minute.',key:'Press T in a fight.',tap:'Tap Boost in a fight.'},clue:{name:'Clue',css:'#c79bff',col:0xb77bff,text:'Look closer at it to learn something about the world.'}};
+export const ITEMS={granola:{kind:'used',name:'Granola bar',text:'Heals a third of your health. Best before 2031.',heal:.34,icon:'#d9a872'},tea:{kind:'used',name:'Flask of bus tea',text:'Heals most of your health. Tastes of bus.',heal:.75,icon:'#8fd6c0'},spark:{kind:'used',name:'Jar of sparks',text:'Fills your energy, and warms up your legendary move.',energy:1,icon:'#6dffc4'},
+  thunder:{kind:'boost',name:'Jar of thunder',text:'Hit 30% harder for 45 seconds. Grumbles when shaken.',boost:'hit',secs:45,icon:'#8fb8ff'},swift:{kind:'boost',name:'Bottled tailwind',text:'Run 30% faster for 45 seconds. Hold on to your hat.',boost:'run',secs:45,icon:'#b8e6ff'}};
+export const KEYITEMS={pack:{name:'Your backpack',text:'Teal, scuffed, already packed. You don’t remember doing it.'},nav:{name:'The Wayfinder',text:'A brass navigation device with opinions. The compass and the green lights are him.'},map:{name:'Quill’s map of Ligaria',text:'Puts names on your map. Redrawn on Mondays.'},letter:{name:'Pell’s letter',text:'Addressed to anybody in Lullwater. He wrote it himself, because nobody there writes back.'},gatekey:{name:'Key to the Good Hands',text:'Opens the gate at the top of Lullwater. Warm from being held too long.'},register:{name:'Merit’s register',text:'Every child who went through the green door, and who it was all addressed to: “the Game Master, number eight”.'}};
 // ---- tasks, in order. The first open one is what the Escape menu and the compass point at
 export const TASKS=[
   {id:'weapon',part:'Covey',name:'Open the briefcase',text:'Three weapons, one choice.',done:s=>!!s.line},
@@ -122,10 +125,19 @@ export const TASKS=[
   {id:'yard',part:'Covey',name:'Practice in the backyard',text:'Learn your moves before somebody tests them.',done:s=>['street','usher','ligaria'].includes(s.step)},
   {id:'gate',part:'Covey',name:'Follow the green sparks',text:'They lead up Sweet Fern Circle to the gate at the End of the Road.',done:s=>['usher','ligaria'].includes(s.step)},
   {id:'usher',part:'Battleground',name:'Survive the Usher',text:'He has shown one hundred and twelve people out.',done:s=>s.step==='ligaria'},
-  {id:'market',part:'Ligaria',name:'Reach Ninefold Market',text:'Find a city, find some answers.',done:s=>s.flags.includes('market')},
-  {id:'hollow',part:'Ligaria',name:'Climb back into the Hollow',text:'The Usher is still in there. Beat him, and your weapon wakes up.',done:s=>s.flags.includes('hollow')},
-  {id:'orchard',part:'Ligaria',name:'Cross the Glass Orchard',text:'Something with shears is keeping it tidy.',done:s=>s.flags.includes('orchard')},
-  {id:'pit',part:'Ligaria',name:'Last ten waves in the Pit',text:'Good for levelling a weapon. Bad for everything else.',done:s=>s.wave>=10}];
+  {id:'quill',place:'wilds',who:'wilds_quill',part:'Ligaria',name:'Ask the map-maker where you are',text:'Quill Marrable, just ahead. Follow the green lights.',done:(s,f=s.flags)=>f.includes('t:quill')||f.includes('market')},
+  {id:'market',place:'market',part:'Ligaria',name:'Reach Ninefold Market',text:'The nearest town, straight north. Find somebody who can read your weapon.',done:s=>s.flags.includes('market')},
+  {id:'orla',place:'market',who:'market_smith',part:'Ligaria',name:'Show Orla your weapon',text:'The smith in Ninefold Market. One of her arms is a forge.',done:(s,f=s.flags)=>f.includes('t:orla')||f.includes('hollow')},
+  {id:'hollow',place:'hollow',part:'Ligaria',name:'Climb back into the Hollow',text:'The Usher is still in there. Beat him, and your weapon wakes up.',done:s=>s.flags.includes('hollow')},
+  {id:'fit',place:'market',who:'market_smith',part:'Ligaria',name:'Take Orla your awake weapon',text:'She’ll fit you a graft to go with it.',done:(s,f=s.flags)=>f.includes('t:fit')||f.includes('lull')},
+  {id:'pell',place:'market',who:'market_courier',part:'Ligaria',name:'Ask Pell what’s wrong',text:'The courier in Ninefold Market has a whole town that stopped writing.',done:(s,f=s.flags)=>f.includes('t:pell')||f.includes('lull')},
+  {id:'lull',place:'lull',part:'Ligaria',name:'Take the boat to Lullwater',text:'It leaves from the drowned church in the north-east. Brother Low looks after it.',done:s=>s.flags.includes('lull')},
+  {id:'wick',place:'lull',who:'lull_ottoline',part:'Lullwater',name:'Give the letter to Ottoline Wick',text:'The lamplighter, up the left side of the canal.',done:(s,f=s.flags)=>f.includes('t:wick')||f.includes('home')},
+  {id:'pym',place:'lull',who:'lull_pym',part:'Lullwater',name:'Get the gate key from Mayor Pym',text:'He’s in the square, beside the statue.',done:(s,f=s.flags)=>f.includes('t:pym')||f.includes('home')},
+  {id:'home',place:'home',part:'Lullwater',name:'Close the Good Hands Home',text:'The town’s children are inside. So is the headmaster.',done:s=>s.flags.includes('home')},
+  {id:'back',place:'lull',who:'lull_ottoline',part:'Lullwater',name:'Tell Ottoline it’s over',text:'She’s kept a lantern lit for every one of them.',done:s=>s.flags.includes('t:back')},
+  {id:'orchard',place:'orchard',part:'Ligaria',extra:true,name:'Cross the Glass Orchard',text:'Something with shears is keeping it tidy. Gate in the east.',done:s=>s.flags.includes('orchard')},
+  {id:'pit',place:'pit',part:'Ligaria',extra:true,name:'Last ten waves in the Pit',text:'Good for levelling a weapon. Bad for everything else.',done:s=>s.wave>=10}];
 
 // ---- the script. Each entry is [who, line]
 export const SAY={

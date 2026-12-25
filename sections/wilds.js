@@ -66,7 +66,7 @@ const plats=[...PLACED.filter(p=>p[0]==='Isle').map(([,x,z,,k,y])=>({x,z,r:3.9*k
 const MARK=[[0,84,'Fallpoint'],[-86,54,'The Long Argument'],[-84,-66,'The Untethered Moor'],[22,-6,'Walker’s Rest'],[86,-84,'Low Vespers'],[86,56,'The Grudge Wood'],[0,-114,'Ninefold Market'],[111,18,'The Glass Orchard'],[-115,-36,'The Hollow'],[107,86,'The Pit'],[-24,112,'Covey'],[-32,-76,'The Half Wheel']];
 const foe=(e,x,z,k,el=null)=>[e,x,z,k,el];
 export default {
-  id:'wilds',name:'The Shatterlands',world:'Ligaria',files:['wilds','wilds_mismatch','wilds_piper','wilds_quill','wilds_gantry','wilds_low','wilds_tamsin','orchard_gleaner','orchard_moth','orchard_frame'],
+  id:'wilds',name:'The Shatterlands',world:'Ligaria',files:['wilds','wilds_mismatch','wilds_piper','wilds_quill','wilds_gantry','wilds_low','orchard_gleaner','orchard_moth','orchard_frame'],
   quest:'Find somebody who can tell you where you landed.',
   intro:[['Axel','…Ow. Again.'],['Axel','The sky’s on the ground. There’s another sky behind it. That one’s ripped.'],['The Game Master','You LEFT! Through the CEILING! Nobody has ever left through the ceiling!'],['Axel','He threw me.'],['The Game Master','He shows people out, dear boy. Mind the edges. Ligaria has a great many edges.']],
   stage:{rects,plats,props:[],boxes,bound:200,cz:0,top:60,sea:-13,start:{x:0,z:91,yaw:PI},rad:.6,slow:.95},
@@ -182,36 +182,12 @@ export default {
     deadtree:{name:'Wishing tree',text:'Rags tied on for wishes. One is a parking ticket.'},
     needle:{name:'Needle rock',text:'Another world’s mountain, but only the pointy bit.'}},
   people:[
-    {id:'wilds_quill',name:'Quill Marrable',about:'Map-maker. One good leg, one tripod. Redraws everything on Mondays.',x:3.4,z:66,yaw:.1,height:2.7,scale:1.04,glow:0x6df5dc,lines:[
-      ['You came through the ceiling! I’ve got you down as “weather”.','Quill Marrable. I draw this place. It keeps moving, so I’m never out of work.'],
-      ['These are the Shatterlands. When the worlds folded up, the bits that didn’t fit landed here.','North over the Scrap Bridge is the camp. Look for the dead walker. You can’t miss it, it’s got a chimney.'],
-      ['Stay on the pale stones and you’ll mostly be left alone.','Mostly is the best I can do. It says so on all my maps.'],
-      ['That weapon of yours is asleep. See how it doesn’t glow?','Follow the road to the far north. Orla Grist has a forge in Ninefold Market. She’ll tell you what you’re carrying.'],
-      ['West there’s a gate with purple light in it. That’s the Hollow. It’s where they threw you out of.','I’d go anywhere else first.'],
-      'If you find a flat bit with nothing on it, tell me. I’d like to retire there.']},
-    {id:'wilds_gantry',name:'Mother Gantry',about:'Runs the camp. Lifts things. Mostly wagons, sometimes people who argue.',x:15.6,z:.6,yaw:.35,height:3,scale:1.06,big:true,glow:0xffb23c,lines:[
-      ['Another one out of the sky. Sit. Eat. Don’t ask what’s in it.','The Walker’s feet are the walls. Inside them, nobody fights.'],
-      ['You lost to the Usher, then. Tall fellow, candles on his head.','Everybody loses to the Usher. You’re the first who got a second go.'],
-      ['He’s still in there, in the Hollow, tidying up after you.','A weapon like yours wakes up when it beats something that beat it. That’s him, love.'],
-      ['Get your strength up before you go back in.','Mojo’s all over this place, in everything that’s rude to you.'],
-      ['Straight north is the market. Ask for Orla. Tell her Gantry sent you and she’ll only charge you double.'],
-      'We had a sky once with only the one crack in it. You young people don’t know.']},
-    {id:'wilds_low',name:'Brother Low',about:'Monk of Low Vespers. Took a vow of silence. It ran out.',x:70.6,z:-52.6,yaw:-.6,height:2.75,scale:1.03,glow:0x6df5dc,lines:[
-      ['Peace on you. Mind the puddles. Some of them are the roof.','I am Brother Low. The helmet is for prayer. And for the leak.'],
-      ['The Pipers were our choir. They went down with the organ and came up as part of it.','When one goes quiet and leans back, it’s about to sing at you in a straight line. Step sideways.'],
-      ['The elements go round in a ring here, like a hymn.','Ember beats frost, frost beats storm, storm beats ember. We used to sing it to the children. It had hand movements.'],
-      ['The doorkeeper of the Hollow came to us for his candles.','He carries one for every guest he has shown out. There is a new one. I’m sorry. It’s quite a small one.'],
-      ['When your weapon wakes, and it will, you’ll know its element.','Then go to the glass orchard in the east. The Keeper there has been waiting for somebody worth his time.'],
-      'I kept silent for forty years. I’d saved up so much, and it was nearly all about the damp.']},
-    {id:'wilds_tamsin',name:'Tamsin Fell',about:'Keeper of the Grudge Wood. Polishes every blade in it, tallest first.',x:81,z:45.4,yaw:-.5,height:2.75,scale:1.03,glow:0xff7a5a,lines:[
-      ['Careful what you lean on. They’re all sharp and they all remember.','I’m Tamsin. I look after the swords nobody came back for.'],
-      ['Every one of these was the end of an argument between giants.','They’d put it down here, walk off, and be too proud to come back for it. Big family.'],
-      ['You’ve got the look of someone who’s lost recently. It’s in the shoulders.','The Usher, was it? Go back and beat him. Nothing heals a blade like winning with it.'],
-      ['East of here is the gate to the Glass Orchard. Pretty place. Don’t eat anything.','I’d wait till your weapon’s awake. The gardener’s part tractor.'],
-      ['Down past the big axe there’s a hole with a chain in it. That’s the Pit.','They come at you until you stop. I go on my birthday.'],
-      ['The market’s clear across the map, up north. Orla Grist, the smith. She can read a weapon like a letter.'],
-      'That one over there with the cloak on it? Mine. No, I’m not ready to talk about it.']}],
-  exits:[{x:0,z:-114,r:5,label:'Enter Ninefold Market',to:'market'},{x:110.4,z:18.4,r:4.4,label:'Enter the Glass Orchard',to:'orchard'},{x:-112,z:-35.4,r:5.4,label:'Climb back into the Hollow',to:'hollow'},{x:107,z:86,r:8.6,label:'Drop into the Pit',to:'pit'},{x:-23.4,z:113.4,r:3.6,label:'Walk home to Covey',to:'covey'}],
+    {id:'wilds_quill',name:'Quill Marrable',role:'Map-maker',x:3.4,z:66,yaw:.1,height:2.7,scale:1.04,glow:0x6df5dc,learn:{0:'ligaria'},tasks:{
+      quill:{key:'map',say:[['Quill Marrable','You came through the ceiling! I’ve got you down as “weather”.'],['Axel','Where am I?'],['Quill Marrable','Ligaria. Every world there ever was, in a pile. This bit’s the Shatterlands, where the leftovers go.'],['Quill Marrable','Take a map. Go north, over the Scrap Bridge, past the big dead walker, and keep going. Ninefold Market.'],['Quill Marrable','Ask for Orla Grist, the smith. That weapon of yours is asleep, and she can tell you why.']]}},
+      lines:[['The pale stones are the road. Off them, things get rude.','Open the map and pick a place, and your little brass friend will light the way.'],'If you find a flat bit with nothing on it, tell me. I’d like to retire there.']},
+    {id:'wilds_gantry',name:'Mother Gantry',role:'Refills your food',x:15.6,z:.6,yaw:.35,height:3,scale:1.06,big:true,glow:0xffb23c,learn:{0:'usher'},gift:{item:'granola',max:4,say:['Sit. Eat. Don’t ask what’s in it. And take some with you.']},lines:[['Everybody loses to the Usher. Tall fellow, candles on his head. One for each person he’s shown out.','You’re the first who got a second go.'],'Come back when your pockets are empty. Inside the Walker’s feet, nobody fights.']},
+    {id:'wilds_low',name:'Brother Low',role:'Looks after the boat to Lullwater',x:70.6,z:-52.6,yaw:-.6,height:2.75,scale:1.03,glow:0x6df5dc,learn:{0:'ring'},lines:[['Ember beats frost, frost beats storm, storm beats ember. It goes round, like a hymn.','The Pipers here were our choir. When one leans back, it’s about to sing in a straight line. Step sideways.'],['The pew behind me is the Lullwater boat. Sit in it and the water comes up to meet you.','I used to hear the children from here, on a still day.']],after:{home:['I heard them this morning! Right across the water! They’re dreadful. It’s the best thing I’ve ever heard.']}}],
+  exits:[{x:0,z:-114,r:5,label:'Enter Ninefold Market',to:'market'},{x:110.4,z:18.4,r:4.4,label:'Enter the Glass Orchard',to:'orchard'},{x:-112,z:-35.4,r:5.4,label:'Climb back into the Hollow',to:'hollow'},{x:107,z:86,r:8.6,label:'Drop into the Pit',to:'pit'},{x:64,z:-60,r:6,label:'Take the boat to Lullwater',to:'lull'},{x:-23.4,z:113.4,r:3.6,label:'Walk home to Covey',to:'covey'}],
   enemies:{gleaner:ORCHARD.enemies.gleaner,lampmoth:ORCHARD.enemies.lampmoth,coldframe:ORCHARD.enemies.coldframe,
     mismatch:{model:'wilds_mismatch',name:'Mismatch',line:'Some assembly regretted.',stats:{Power:56,Defense:50,Speed:60,Energy:52},pas:{name:'',text:'',kind:'hit',pow:0},color:'#3f8f9a',glow:0x6df5dc,scale:1.08,height:2.9,hp:500,atk:.64,moves:['wildsLurch','wildsSpill'],brain:{react:.46,block:.08,follow:.06,aggro:.46}},
     piper:{model:'wilds_piper',name:'Piper',line:'He only knows the one note.',stats:{Power:52,Defense:46,Speed:40,Energy:80},pas:{name:'',text:'',kind:'hit',pow:0},color:'#2f5f68',glow:0x6df5dc,scale:1.08,height:3,hp:430,atk:.6,moves:['wildsNote','wildsNote','wildsNote','wildsChord'],brain:{react:.42,block:.05,follow:0,aggro:.34}}},
@@ -231,5 +207,5 @@ export default {
     {x:46,z:-70,r:10,foes:[foe('mismatch',40,-74,1,'storm'),foe('piper',54,-72,.95,'ember')]},
     {x:-18,z:-90,r:10,foes:[foe('mismatch',-24,-98,1,'ember'),foe('mismatch',-12,-98,.95,'frost')],say:[['Axel','Two of them. Neither of them matches the other one either.']]}
   ].map(f=>({...f,respawn:true})),
-  pickups:[['w1',-49,101,'tea',10],['w2',26,112,'granola',5],['w3',-116,88,'tea',12.5],['w4',65,109,'tea',11],['w5',58,-8,'spark',10],['w6',-12,-64,'tea',11],['w7',37,-91,'tea',11],['w8',-110,-107,'tea',12],['w9',-80,-88,'spark',16.2],['w10',-106,-60,'granola',9.2],['w11',-44,8,'tea',15.2],['w12',114,-40,'granola',6],['w13',-41,41,'spark',10],['w14',14,-54,'granola'],['w15',86,-92,'spark'],['w16',-81,60,'granola'],['w17',88,80,'granola'],['w18',118,-100,'spark',7]].map(([id,x,z,item,y])=>({id,x,z,item,...(y?{y}:{})}))
+  pickups:[['w1',-49,101,'tea',10],['w2',26,112,'granola',5],['w3',-116,88,'tea',12.5],['w4',65,109,'tea',11],['w5',58,-8,'swift',10],['w6',-12,-64,'tea',11],['w7',37,-91,'tea',11],['w8',-110,-107,'tea',12],['w9',-80,-88,'spark',16.2],['w10',-106,-60,'granola',9.2],['w11',-44,8,'tea',15.2],['w12',114,-40,'granola',6],['w13',-41,41,'thunder',10],['w14',14,-54,'granola'],['w15',86,-92,'thunder'],['w16',-81,60,'granola'],['w17',88,80,'granola'],['w18',118,-100,'spark',7]].map(([id,x,z,item,y])=>({id,x,z,item,...(y?{y}:{})}))
 };
