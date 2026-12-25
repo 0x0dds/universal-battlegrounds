@@ -26,6 +26,6 @@ export function sfx(k,x=0){if(!ok())return;switch(k){
   case'laugh':for(let i=0;i<6;i++)tone(330-i*22,210-i*14,.09,.2,'square',i*.11);break;case'vs':tone(98,49,.5,.6,'sawtooth');hiss(2400,200,.3,.4);bell(196,.3,1.6);break;
   case'gm':tone(150+Math.random()*190,110+Math.random()*150,.05,.075,'square');break;case'axel':tone(210+Math.random()*50,190,.035,.04,'triangle');break}}
 // a slow, dark bed of notes; it tightens up in a fight
-let beat=0,when=0;export function bed(dt,place,fight){if(!ok()||(when-=dt)>0)return;const S={house:[110,131,165,156],street:[98,147,175,165],hollow:[82,98,123,116],title:[98,117,147,139]}[place]||[98];const f=S[(beat>>2)%4];
+let beat=0,when=0;export function bed(dt,place,fight){if(!ok()||(when-=dt)>0)return;const S={house:[110,131,165,156],street:[98,147,175,165],hollow:[82,98,123,116],title:[98,117,147,139],yard:[131,196,175,147],covey:[131,165,196,175],wilds:[82,123,110,98],market:[110,131,123,165],orchard:[123,185,156,139],lull:[98,117,110,87],home:[78,117,104,92],m_fold:[65,98,92,87],m_kitchen:[110,104,98,92],m_ten:[55,82,78,58]}[place]||[98,117,147,139];const f=S[(beat>>2)%4];
   if(fight){when=.3;if(beat%4===0)tone(62,36,.22,.42);if(beat%4===2)hiss(1800,700,.06,.12);if(beat%2===0)tone(f,f,.24,.07,'sawtooth');if(beat%16>11)tone(f*2,f*2,.16,.04,'square')}
   else{when=1.1;if(beat%4===0){tone(f/2,f/2*1.005,4.6,.12,'triangle');tone(f,f*1.004,4.4,.05,'sine')}if(Math.random()<.4)tone(f*[2,3,4][Math.random()*3|0],f*2,1.8,.022,'sine')}beat++}

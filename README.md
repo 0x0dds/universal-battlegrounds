@@ -18,6 +18,7 @@ There is no build step. Serve the folder and open it: `python3 -m http.server`, 
 | `data.js` | Weapons, classes, powers, enemies, tasks and dialogue. Edit this to tune the game |
 | `story.js` | The plot, lessons and boss fights |
 | `sim.js`, `ai.js` | Combat and opponents |
+| `scenes.js`, `cine.js` | The filmed scenes and flashbacks: lines, cameras, staging |
 | `lore.js` | What Axel finds out about the world, and the Ten |
 | `nav.js` | Compass, guide lights, markers and the map |
 | `scene.js`, `render.js`, `rig.js` | Places, look and characters |

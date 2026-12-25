@@ -6,7 +6,7 @@ const COTS=[[-8,-82],[-8,-86.6],[-8,-91.2],[8,-82],[8,-86.6],[8,-91.2]];
 const LAMPS=[[0,-66],[0,-82],[0,-94],[-10,-110],[10,-110],[-10,-126],[10,-126]];
 const done=f=>f.includes('home');let lampG=[],lt=0;
 export default {
-  id:'home',name:'The Good Hands Home',world:'For promising children',files:['home','home_monitor','home_merit','lull_kid'],
+  id:'home',name:'The Good Hands Home',world:'For promising children',files:['home','home_monitor','home_merit','lull_kid'],soon:['lull'],
   quest:'Get the children out.',
   intro:[['Axel','Wooden swords. Training posts. They’re all my height… no. They’re all shorter.'],['The Game Master','You’re in the staff area! Do you have a visitor’s badge? Nobody has ever had a visitor’s badge.']],
   stage:{rects:[{cx:0,hx:15,z0:-30,z1:8},{cx:0,hx:10,z0:-100,z1:-60},{cx:0,hx:20,z0:-140,z1:-100}],plats:[],props:[],bound:200,cz:-60,top:30,sea:-16,start:{x:0,z:3,yaw:PI},rad:.6,slow:.85,
@@ -34,8 +34,8 @@ export default {
     post:{name:'Practice post',text:'It’s wearing a red scarf, and “113” is chalked on the front. That’s you, that is.',learn:'gm',use:['Give it a tap','I’m going to take that personally.']},rack:{name:'Wooden swords',text:'Smallest size at the front. The handles have been chewed.'},
     swing:{name:'The swing',text:'There’s a rule about the swing. The rule is no.',use:['Push it','It squeaked, and then looked round to see who’d heard.']},door:{name:'The hall door',text:'ASSEMBLY. WALK. DON’T RUN. DON’T STROLL.'},desk:{name:'School desk',text:'Under the lid, very small: “my name was Moss”.'},
     lines:{name:'Lines',text:'“I will be strong. I will be strong. I will be strong.” About half way down, one of them says “I want my mum”.'},cot:{name:'Number, not a name',text:'Forty beds this size. Somebody has drawn a frog on this one, where the Monitors wouldn’t look.'},
-    trunk:{name:'Trunk',text:'Everything they arrived with. It’s locked, and labelled “Not needed”.'},stage:{name:'The assembly stage',text:'The organ pipes are for playing the school song. It has one word, and the word is “yes”.'},
-    stars:{name:'The star chart',text:'A gold star for every fight won. A green cross means “graduated”. There are nine green crosses.',learn:'grads'},
+    trunk:{name:'Trunk',text:'Everything they arrived with. A school prize for beating a computer. A photo of two people, turned face down.',learn:'bright'},stage:{name:'The assembly stage',text:'The organ pipes are for playing the school song. It has one word, and the word is “yes”.'},
+    stars:{name:'The star chart',text:'A gold star for every fight won. A green cross means “graduated”. There are nine green crosses.'},
     grad:{name:'The green door',text:'It goes down a very long way. There’s an eight scratched into the frame, and somebody has tried hard to turn it into a seven.',learn:'downstairs'}},
   people:[
     {id:'seven',model:'lull_kid',name:'Seven',role:'Knows the way in',x:7.6,z:-1.2,yaw:-2.4,height:1.8,unless:'home',look:{k_hair:'1e1822',k_skin:'8a5236'},lines:[
@@ -53,17 +53,10 @@ export default {
   fights:[
     {x:0,z:-9,r:9,say:[['Hall Monitor','No visitors. No running. No faces.']],foes:[['monitor',-5,-18,.85],['monitor',5,-19,.8,'frost']]},
     {x:0,z:-76,r:8,foes:[['monitor',-4,-86,.95,'storm'],['monitor',4,-88,.9,'ember'],['husk',0,-92,.85]]},
-    {x:0,z:-110,r:8,ring:{x:0,z:-118,r:16.4},versus:true,say:[['Headmaster Merit','Late. Untidy. And with a weapon in the corridor.'],['Axel','You’re selling children to the Game Master.'],['Headmaster Merit','I am placing them. Stand up straight.']],foes:[['merit',0,-126,1.2]],
+    {x:0,z:-110,r:8,ring:{x:0,z:-118,r:16.4},versus:true,scene:'merit',foes:[['merit',0,-126,1.2]],
       adds:[{at:.62,say:[['Headmaster Merit','ASSEMBLY!']],foes:[['monitor',-9,-122,.75,'frost'],['monitor',9,-122,.75,'ember']]},{at:.3,say:[['Headmaster Merit','ASSEMBLY! All of you! Now!']],foes:[['monitor',-9,-114,.8,'storm'],['monitor',9,-114,.8]]}]}],
   pins(p,left,over){const yard=p.z>-40,P=(x,z,name,main)=>({x,z,name,main}),gate=P(0,6.4,'Lullwater'),dr=P(0,-27.6,'Front door'),out=P(0,-61.4,'Yard'),n=left[0];
     if(over)return yard?[{...gate,main:true},dr]:[{...out,main:true},P(15.2,-137,'The green door')];
     return yard?[gate,n===0?P(0,-12,'The yard',true):{...dr,main:true}]:[out,n===1?P(0,-78,'The dormitory',true):P(0,-112,'The hall',true)]},
-  win:{flag:'home',key:'register',learn:['merit','grads','eight'],graft:true,say:[
-    ['Headmaster Merit','Class… is…'],['Axel','Dismissed.'],
-    ['The Game Master','My SCHOOL! Do you know how long it takes to train somebody up to lose properly?'],
-    ['Wayfinder','There’s a register on the stand. It’s addressed to “the Game Master, number eight”.'],
-    ['Axel','Eight? Eighth at what?'],['The Game Master','It’s a HOUSE number.'],
-    ['Wayfinder','It’s a list of the ten strongest people alive. He’s eighth.'],
-    ['Axel','So there are seven people out there stronger than you.'],
-    ['The Game Master','Not for LONG! What do you think all of this was for?']]}
+  win:{flag:'home',key:'register',learn:['merit','bright','sold','grads','eight','torn'],graft:true,scene:[{live:'meritEnd'},{fb:'sold'},{fb:'grad'},{fb:'ten'},{live:'meritAfter'}],say:[]}
 };

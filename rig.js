@@ -62,6 +62,21 @@ export class Rig{
     set('torso',.1+b*.02,-.25,0);set('head',-.05,.22,0);arms(-.75+b*.04,.25,-1.35,-.45-b*.04,.3,-1.7);legs(-.35,.5,.28,.45,.13);hy=-.08+b*.015;
     if(big){arms(-.35+b*.04,.38,-1.0,-.35-b*.04,.38,-1.0);legs(-.2,.3,.15,.3,.16)}
     if(s==='show'){set('torso',b*.02,Math.sin(T*.5)*.06,0);set('head',b*.015,Math.sin(T*.7)*.15,0);if(big)arms(.12,.42+b*.03,-.35,.12,.42+b*.03,-.35);else arms(.25,.55,-1.1,-.1+b*.03,.16,-.25);legs(-.04,.04,.06,.06,.1);hy=0;rate=8}
+    else if(s==='act'){const A=f.act||'listen',k=Math.sin(T*3.1),q=Math.sin(T*1.9+1);rate=7;legs(-.04,.04,.06,.06,big?.14:.09);hy=0;set('torso',b*.015,Math.sin(T*.5)*.05,0);set('head',b*.02,Math.sin(T*.6)*.08,0);arms(.05,.14,-.3,.05,.14,-.3);
+      if(A==='talk'){arms(-.55+k*.22,.22+q*.1,-1.15-k*.25,-.35+q*.28,.24,-.95+q*.3);set('head',.04+k*.05,q*.12,k*.03);set('torso',.04,q*.1,0)}
+      else if(A==='sad'){arms(.02,.06,-.12,.02,.06,-.12);set('head',.5,0,.04);set('torso',.2+b*.02,0,0)}
+      else if(A==='up'){set('head',-.42+b*.02,q*.05,0);set('torso',-.06,0,0)}
+      else if(A==='cower'){arms(-1.5+k*.05,-.35,-1.9,-1.4-k*.05,-.35,-1.9);set('torso',.32,0,0);set('head',.1,Math.sin(T*9)*.05,0);legs(-.5,.8,-.2,.7,.12);hy=-.16}
+      else if(A==='proud'){arms(.25,.62,-1.5,.25,.62,-1.5);set('torso',-.12,0,0);set('head',-.12,q*.1,0)}
+      else if(A==='point'){arms(.1,.4,-1.2,-1.5+b*.03,.12,-.06);set('torso',.02,.28,0);set('head',0,-.12,0)}
+      else if(A==='shrug'){arms(-.35,.75,-1.5,-.35,.75,-1.5);set('head',.05,.1,.22);hy=.02}
+      else if(A==='plead'){arms(-1.35+b*.05,-.12,-.75,-1.35-b*.05,-.12,-.75);set('torso',.12,0,0);set('head',-.25,0,0);legs(-1.1,1.9,.25,1.35,.06);hy=-.36*(this.def.height/2.5)}
+      else if(A==='kneel'){arms(.1,.2,-.4,-.7,.1,-.9);set('torso',.34+b*.03,0,0);set('head',.16+b*.03,0,.05);legs(-1.25,1.75,.2,1.45,.08);hy=-.3*(this.def.height/2.5)}
+      else if(A==='raise'){arms(.1,.3,-.7,-1.25+b*.04,.18,-.35);set('torso',.02,-.2,0);set('head',-.05,.15,0);legs(-.3,.35,.3,.3,.12)}
+      else if(A==='salute'){arms(0,.05,-.1,-2.3,.1,-.12);set('torso',-.04,0,0)}
+      else if(A==='cheer'){const j=Math.abs(Math.sin(T*6.2));arms(-2.8+k*.2,.25,-.25,-2.8-k*.2,.25,-.25);set('head',-.2,0,k*.1);hy=j*.28;legs(-.1-j*.2,.2+j*.4,.1,.2+j*.4);rate=18}
+      else if(A==='take'){arms(.05,.1,-.3,-1.25,-.1,-.25);set('torso',.2,.15,0);set('head',.3,0,0)}
+      else if(A==='sitk'){arms(-.95+k*.06,-.05,-.7+q*.1,-.95-k*.06,-.05,-.7-q*.1);legs(-1.5,1.4,-1.5,1.4,.06);set('torso',.1,0,0);set('head',.02,q*.06,0);hy=.1}}
     else if(s==='sit'){arms(-.5+b*.02,.18,-.9,-.5-b*.02,.18,-.9);legs(-1.45,1.35,-1.4,1.3,.14);set('torso',.12+b*.02,0,0);set('head',.05,Math.sin(T*.4)*.35,0);hy=-.52*(this.def.height/2.5);rate=8}
     else if(s==='star'){const p=f.pose||0;rate=9;if(p===0){pitch=.35;roll=-.25;arms(-1.7,.1,-.05,.7,.5,-1.5);legs(-.6,1.1,.5,.5);set('torso',.1,-.5,0)}else if(p===1){pitch=.2;roll=.3;arms(-.4,1.2,-.4,-2.6,.3,-.3);legs(.3,.9,-.7,1.2);set('torso',0,.5,0)}else if(p===2){arms(-1.3,.9,-.6,-1.3,.9,-.6);legs(-.5,.8,-.3,.8,.3);set('torso',.25,0,0)}else{pitch=-.1;roll=.12;arms(-2.8,.25,-.2,.2,.7,-1.0);legs(-.2,.3,.35,.9)}hy=b*.12}
     else if(s==='win'){arms(-.2,.5,-.9,-2.9,.12,-.2+b*.2);set('torso',-.12,.1,0);legs(-.05,.05,.08,.1,.12);hy=0;rate=7}
